@@ -120,7 +120,7 @@ class Database implements DBInterface
                 sprintf(self::$connectors[$type], $hostname, $port, $database),
                 $username,
                 $password,
-                array_merge(
+                array_replace(
                     ($persistent !== false ? array(PDO::ATTR_PERSISTENT => true) : []),
                     ($type === 'mysql' ? array(self::mysqlBufferedQueryAttr() => true, PDO::ATTR_EMULATE_PREPARES => true) : []),
                     (is_array($options) ? $options : [])

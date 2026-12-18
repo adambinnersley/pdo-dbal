@@ -83,6 +83,17 @@ class DatabaseTest extends TestCase
     }
     
     /**
+     * @covers \DBAL\Database::__construct
+     * @covers \DBAL\Database::connectToServer
+     */
+    public function testConnectionOptionsReachPDO()
+    {
+        $db = new Database($GLOBALS['HOSTNAME'], $GLOBALS['USERNAME'], $GLOBALS['PASSWORD'], $GLOBALS['DATABASE'], false, false, false, $GLOBALS['DRIVER'], 3306, false, [\PDO::ATTR_CASE => \PDO::CASE_UPPER]);
+        $result = $db->query("SELECT `name` FROM `test_table` WHERE `id` = ?", array(1));
+        $this->assertArrayHasKey('NAME', $result[0]);
+    }
+    
+    /**
      * @covers \DBAL\Database::query
      */
     public function testQuery()
